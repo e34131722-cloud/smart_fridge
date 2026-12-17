@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFridge｜深色木紋・智慧食材辨識與真實食譜搜尋</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-badge">SMART FRIDGE KITCHEN</div>
+      <h1>🪵 SmartFridge</h1>
+      <p>拍下冰箱食材，結合 <strong>台灣食譜網站</strong>、<strong>YouTube</strong> 與 <strong>Bilibili</strong> 料理教學，找到最對味的真實做法</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="input-group">
+          <label for="apiKey">🔑 1. 輸入 Gemini API Key <span class="hint">（僅存於你的瀏覽器，不會上傳至 GitHub）</span></label>
+          <input type="password" id="apiKey" placeholder="請貼上你的 AIza... 金鑰" />
+        </div>
+
+        <div class="input-group">
+          <label for="imageInput">📸 2. 上傳冰箱或食材照片</label>
+          <input type="file" id="imageInput" accept="image/*" />
+          <div id="previewContainer" class="preview-container hidden">
+            <img id="imagePreview" alt="食材預覽圖" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>📚 3. 偏好搜尋的食譜來源</label>
+          <div class="source-chips">
+            <label class="chip">
+              <input type="checkbox" name="source" value="台灣文字食譜網站（如愛料理 icook、楊桃美食網、自由食譜）" checked />
+              <span>台灣食譜網站</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="source" value="YouTube 料理教學頻道" checked />
+              <span>YouTube 教學</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="source" value="Bilibili（B站）做菜與美食教學 UP 主" checked />
+              <span>Bilibili 做菜頻道</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="preference">🍳 4. 料理偏好或飲食限制（選填）</label>
+          <input type="text" id="preference" placeholder="例如：想找家常快炒、不要辣、低卡高蛋白、30分鐘內..." />
+        </div>
+
+        <button id="analyzeBtn" class="primary-btn">✨ 辨識食材並搜尋真實食譜</button>
+      </section>
+
+      <section id="loadingSection" class="card hidden loading">
+        <div class="spinner"></div>
+        <p>正在辨識食材並檢索台灣食譜網站、YouTube 與 Bilibili 教學中...</p>
+      </section>
+
+      <section id="resultSection" class="card hidden">
+        <div class="result-header">
+          <h2>📋 分析結果與推薦食譜</h2>
+          <button id="copyBtn" class="secondary-btn">複製結果</button>
+        </div>
+        <div id="resultContent" class="markdown-body"></div>
+        <div id="sourcesSection" class="sources hidden">
+          <h3>🔗 參考食譜與影音教學來源</h3>
+          <ul id="sourcesList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>SmartFridge 專案｜純前端 HTML / CSS / JS 部署於 GitHub Pages・AI 辨識與熱量估算僅供參考</p>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
